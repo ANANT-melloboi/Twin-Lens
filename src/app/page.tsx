@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import { useState, useEffect, useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { Clipboard, Loader2, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -51,7 +51,7 @@ function SubmitButton({ bothImagesUploaded }: { bothImagesUploaded: boolean }) {
 }
 
 export default function Home() {
-  const [state, formAction] = useFormState(handleAnalysis, initialState);
+  const [state, formAction] = useActionState(handleAnalysis, initialState);
   const [image1, setImage1] = useState<string | null>(null);
   const [image2, setImage2] = useState<string | null>(null);
   const { toast } = useToast();
